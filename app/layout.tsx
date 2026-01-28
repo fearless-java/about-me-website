@@ -19,10 +19,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <body
-        className={`${pixelFont.variable} antialiased font-sans`}
+        className={`${pixelFont.variable} antialiased font-sans relative min-h-screen bg-black text-white`}
       >
+        {/* Global Background Image */}
+        <div
+          className="fixed inset-0 z-[-1] bg-cover bg-center bg-no-repeat bg-black"
+          style={{
+            backgroundImage:
+              "url('/Gemini_Generated_Image_yoly3nyoly3nyoly.png')",
+          }}
+        >
+          {/* Overlay for better text contrast */}
+          <div className="absolute inset-0 bg-black/40" />
+        </div>
+
         {children}
       </body>
     </html>

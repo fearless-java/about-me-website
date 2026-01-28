@@ -1,24 +1,28 @@
 "use client";
 
 import { TypingAnimation } from "@/components/ui/typing-animation";
-import { SocialLinks } from "@/components/social-links";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { ScrollDown } from "@/components/scroll-down";
+import Link from "next/link";
+import {
+  FaDiscord,
+  FaTwitter,
+  FaTelegram,
+  FaGoogle,
+  FaGithub,
+} from "react-icons/fa";
 
 export function Hero() {
-  return (
-    <section className="relative h-screen w-full overflow-hidden flex items-center justify-center bg-black">
-      {/* Background Image */}
-      <div
-        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage:
-            "url('/Gemini_Generated_Image_yoly3nyoly3nyoly.png')",
-        }}
-      >
-        {/* Overlay for better text contrast */}
-        <div className="absolute inset-0 bg-black/40" />
-      </div>
+  const socialLinks = [
+    { name: "Discord", icon: FaDiscord, href: "#", color: "#5865F2" },
+    { name: "Twitter", icon: FaTwitter, href: "#", color: "#1DA1F2" },
+    { name: "Telegram", icon: FaTelegram, href: "#", color: "#0088cc" },
+    { name: "Gmail", icon: FaGoogle, href: "#", color: "#EA4335" },
+    { name: "GitHub", icon: FaGithub, href: "#", color: "#ffffff" },
+  ];
 
+  return (
+    <section className="relative h-screen w-full overflow-hidden flex items-center justify-center">
       {/* Main Content Container */}
       <div className="relative z-10 h-full max-w-7xl mx-auto flex flex-col-reverse md:flex-row items-center justify-center md:justify-between px-6 md:px-12 gap-8 md:gap-16">
         {/* Left: Text Content */}
@@ -39,6 +43,26 @@ export function Hero() {
               <br className="hidden md:block" />
               热衷于构建去中心化应用和探索区块链技术。
             </p>
+
+            {/* Social Media Links - Integrated directly below paragraph */}
+            <div className="flex items-center gap-7 pt-6">
+              {socialLinks.map((item) => (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative flex items-center justify-center w-12 h-12 transition-all duration-300 hover:scale-125"
+                  aria-label={item.name}
+                >
+                  <div className="absolute inset-0 rounded-full bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <item.icon
+                    className="w-8 h-8 transition-colors duration-300 relative z-10"
+                    style={{ color: item.color }}
+                  />
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -57,8 +81,8 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Social Media Links (Floating Icons) */}
-      <SocialLinks />
+      {/* Scroll Down Indicator */}
+      <ScrollDown />
     </section>
   );
 }

@@ -42,7 +42,7 @@ const DEFAULT_MAGNIFICATION = 60;
 const DEFAULT_DISTANCE = 140;
 
 const dockVariants = cva(
-  "mx-auto w-max flex gap-2 rounded-2xl p-2", // Removed default border/bg/backdrop for flexibility
+  "mx-auto w-max flex items-end gap-2 rounded-2xl p-2", // Removed default border/bg/backdrop for flexibility
 );
 
 const Dock = React.forwardRef<HTMLDivElement, DockProps>(
